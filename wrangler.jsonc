@@ -121,9 +121,11 @@
   //  "kv_namespaces": [{ "binding": "KV" }],
   //
   // ▶ 方案 B：D1（关系型，可与 Go 后端共享库）
-  // "d1_databases": [
-  //   { "binding": "DB", "database_name": "openlist", "database_id": "" }
-  // ],
+  // 省略 database_id：由 Cloudflare 自动创建并关联 D1 库（automatic provisioning）。
+  // 通过 Dashboard/GitHub 部署时，ID 只在控制台可见、不写回仓库，故无需在配置里硬编码。
+  "d1_databases": [
+    { "binding": "DB", "database_name": "openlist" }
+  ],
   //
   // ▶ 方案 C：Durable Objects（内置 SQLite，强一致）
   //   注意：DO 需要 migrations，且删除成本高，适合单租户部署。
